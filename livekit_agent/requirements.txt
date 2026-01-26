@@ -1,0 +1,7 @@
+livekit-agents>=1.0.0
+livekit>=1.0.0
+webrtcvad>=2.0.10; platform_system != "Windows"
+webrtcvad-wheels>=2.0.11; platform_system == "Windows"
+boto3>=1.34.0
+soundfile>=0.13.0
+torchaudio==2.7.1
