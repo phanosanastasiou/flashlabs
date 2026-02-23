@@ -70,6 +70,29 @@ pip install -r requirements.txt
 
 ```
 
+### Realtime Voice Web App (Local)
+
+This repository now includes a browser-based voice UI that behaves like a modern full-duplex voice assistant flow (auto-listen, turn detection, interruption, and spoken responses), powered by **FlashLabs Chroma**.
+
+1. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+2. Start the local server:
+   ```bash
+   python voice_server.py
+   ```
+3. Open:
+   ```
+   http://127.0.0.1:8000
+   ```
+
+Environment variables (optional):
+
+- `CHROMA_MODEL_ID`: Hugging Face model ID or local model path (default: `FlashLabs/Chroma-4B`)
+- `VOICE_WEB_HOST`: server host (default: `127.0.0.1`)
+- `VOICE_WEB_PORT`: server port (default: `8000`)
+
 ### Loading the Model
 
 ```python

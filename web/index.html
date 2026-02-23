@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chroma Voice Console</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-a"></div>
+  <div class="bg-glow bg-glow-b"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-kicker">FlashLabs</span>
+      <h1>Chroma Voice Console</h1>
+    </div>
+    <button id="connect-button" class="button button-primary">Start Voice Session</button>
+  </header>
+
+  <main class="layout">
+    <section class="panel panel-live">
+      <div class="panel-title-row">
+        <h2>Live Voice</h2>
+        <span id="session-pill" class="pill">Session: not connected</span>
+      </div>
+
+      <div class="orb-wrap">
+        <div id="orb" class="orb state-idle">
+          <div class="orb-core"></div>
+          <div class="orb-ring orb-ring-a"></div>
+          <div class="orb-ring orb-ring-b"></div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">State</span>
+          <span id="state-label" class="stat-value">Idle</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Last Latency</span>
+          <span id="latency-label" class="stat-value">-</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Reply Duration</span>
+          <span id="duration-label" class="stat-value">-</span>
+        </div>
+      </div>
+
+      <div class="live-caption">
+        <span class="caption-label">Detected Speech</span>
+        <p id="speech-caption">Waiting for microphone...</p>
+      </div>
+    </section>
+
+    <section class="panel panel-chat">
+      <div class="panel-title-row">
+        <h2>Conversation</h2>
+        <button id="clear-chat-button" class="button button-subtle">Clear</button>
+      </div>
+      <div id="conversation" class="conversation"></div>
+    </section>
+
+    <section class="panel panel-settings">
+      <div class="panel-title-row">
+        <h2>Settings</h2>
+      </div>
+
+      <label class="field">
+        <span class="field-label">Voice Persona</span>
+        <select id="voice-select"></select>
+      </label>
+
+      <label class="field">
+        <span class="field-label">System Prompt</span>
+        <textarea id="system-prompt" rows="6"></textarea>
+      </label>
+
+      <label class="field">
+        <span class="field-label">
+          Temperature
+          <strong id="temperature-value">0.65</strong>
+        </span>
+        <input id="temperature" type="range" min="0.1" max="1.2" step="0.05" value="0.65" />
+      </label>
+
+      <label class="field">
+        <span class="field-label">
+          Top P
+          <strong id="top-p-value">0.90</strong>
+        </span>
+        <input id="top-p" type="range" min="0.1" max="1.0" step="0.05" value="0.90" />
+      </label>
+
+      <label class="field">
+        <span class="field-label">
+          Max New Tokens
+          <strong id="max-tokens-value">96</strong>
+        </span>
+        <input id="max-tokens" type="range" min="32" max="192" step="8" value="96" />
+      </label>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
