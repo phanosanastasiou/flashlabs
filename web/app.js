@@ -148,6 +148,13 @@ function pickSupportedMimeType() {
   return "";
 }
 
+function extensionFromMimeType(mimeType) {
+  if (mimeType.includes("webm")) return "webm";
+  if (mimeType.includes("mp4") || mimeType.includes("aac")) return "m4a";
+  if (mimeType.includes("wav")) return "wav";
+  return "webm";
+}
+
 function updateSliderLabels() {
   temperatureValue.textContent = Number(temperatureInput.value).toFixed(2);
   topPValue.textContent = Number(topPInput.value).toFixed(2);
@@ -295,7 +302,8 @@ function startUtterance() {
     await sendTurn(blob, transcript);
   };
 
-  state.recorder.start(120);
+  // Use a single finalized blob on stop for better container integrity.
+  state.recorder.start();
   updateStateView();
 }
 
@@ -370,8 +378,10 @@ async function sendTurn(audioBlob, userTranscript) {
   updateStateView();
 
   const formData = new FormData();
+  const ext = extensionFromMimeType(audioBlob.type || "");
+  const filename = `turn-${Date.now()}.${ext}`;
   formData.append("session_id", state.sessionId);
-  formData.append("audio", audioBlob, `turn-${Date.now()}.webm`);
+  formData.append("audio", audioBlob, filename);
   formData.append("voice_name", voiceSelect.value);
   formData.append("system_prompt", systemPromptInput.value.trim());
   formData.append("temperature", temperatureInput.value);
@@ -385,7 +395,12 @@ async function sendTurn(audioBlob, userTranscript) {
     const res = await fetch("/api/respond", { method: "POST", body: formData });
     if (!res.ok) {
       const body = await res.text();
-      throw new Error(body || "Request failed");
+      let errorMessage = body || "Request failed";
+      try {
+        const parsed = JSON.parse(body);
+        if (parsed?.detail) errorMessage = parsed.detail;
+      } catch (_) {}
+      throw new Error(errorMessage);
     }
     const payload = await res.json();
     const dataUri = `data:${payload.audio_mime_type};base64,${payload.audio_base64}`;
